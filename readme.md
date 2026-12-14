@@ -58,6 +58,8 @@ ux0:/data/art3m1s-gxm/
 
 ### 可选的 DMR 主内存扩容
 
+插件下载见 [DMR 官方发布页](https://github.com/GrapheneCt/DMR/releases/latest)。
+
 在已启用 [DMR](https://github.com/GrapheneCt/DMR) 的 PSV 上，从游戏列表按 **START**，在启动器设置中切换 **DMR 主内存扩容**，然后完全退出并重启 GXM。开启时，GXM 启动会申请 16 MiB 主内存，按实际增量将应用堆从 320 MiB 最多增至 336 MiB。扩容或大堆分配失败时使用 320 MiB。开关读取并更新 `ux0:/data/art3m1s-gxm/dmr.on`，之前手动创建的启用文件也会在设置里显示为开启。开启日志时，`host.log` 的 `[dmr]` 行会记录结果。
 
 ### 可选：游戏封面（cover.png）

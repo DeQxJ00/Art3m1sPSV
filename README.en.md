@@ -58,6 +58,8 @@ ux0:/data/art3m1s-gxm/
 
 ### Optional DMR main memory expansion
 
+Download the plugin from the [official DMR release page](https://github.com/GrapheneCt/DMR/releases/latest).
+
 On a Vita with [DMR](https://github.com/GrapheneCt/DMR) enabled, press **START** in the game list and toggle **DMR memory expansion** in launcher settings. Fully quit and restart GXM to apply the change. When enabled, GXM requests 16 MiB of main memory at startup and uses the observed increase to grow its heap from 320 MiB to at most 336 MiB. If the expansion or larger heap allocation fails, GXM uses 320 MiB. The switch reads and updates `ux0:/data/art3m1s-gxm/dmr.on`, including flags created manually. When logging is enabled, the `[dmr]` line in `host.log` reports the result.
 
 ### Optional game covers (cover.png)
