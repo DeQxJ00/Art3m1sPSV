@@ -10,7 +10,7 @@ New changes go under **Unreleased** and are moved into a dated `vMAJOR.MINOR.PAT
 
 ## v1.5.6 — 2026-12-14
 
-- Add an optional DMR memory expansion switch to launcher settings. It is off by default and takes effect after a restart. On a Vita with DMR enabled, GXM can request up to 16 MiB of main memory at startup and grow its heap from 320 MiB to at most 336 MiB. If the expansion or larger allocation fails, GXM uses the 320 MiB heap.
+- Add an optional DMR memory expansion switch to launcher settings. It is off by default and takes effect after a restart. On a Vita with [DMR](https://github.com/GrapheneCt/DMR) enabled, GXM can request up to 16 MiB of main memory at startup and grow its heap from 320 MiB to at most 336 MiB. If the expansion or larger allocation fails, GXM uses the 320 MiB heap.
 
 ## v1.5.5 — 2026-11-25
 
