@@ -18,6 +18,7 @@
 #include "cache_hud.hpp"
 #include "performance_hud.hpp"
 #include "debug_settings.hpp"
+#include "dmr_startup.h"
 #include "log_settings.hpp"
 #include "loading_ps_guard.hpp"
 #include "loading_progress.hpp"
@@ -69,7 +70,7 @@ extern "C" {
 #include <malloc.h>
 #endif
 
-extern "C" { unsigned int _newlib_heap_size_user=320*1024*1024;
+extern "C" { extern unsigned int _newlib_heap_size_user;
 void art3m1s_gxm_finish_host_frame();void art3m1s_gxm_reset_readback();
 void art3m1s_gxm_frame_begin(uint32_t,uint32_t);
 int art3m1s_gxm_frame_has_content();void art3m1s_gxm_loading_frame(int);
@@ -1056,6 +1057,9 @@ int main(){
     if(!logQueue.start(log_sink,[]()->uint64_t{return sceKernelGetProcessTimeWide();},
         [](){sceKernelChangeThreadPriority(0,180);})){if(output){std::fputs("log worker failed to start; exiting diagnostic build\n",output);std::fclose(output);output=nullptr;}return 1;}
     direct::log("[log-async] enabled slots=32 line_bytes=16384 priority=180; hot-animation LRU plus completed async surface lifecycle");
+    direct::log("[dmr] status=%s grow_result=0x%08x free_before=%d free_after=%d heap_mib=%u",
+                dmr_startup.status, static_cast<unsigned>(dmr_startup.grow_result),
+                dmr_startup.free_before, dmr_startup.free_after, _newlib_heap_size_user / (1024 * 1024));
 #if defined(DIRECT_BUILTIN_EFFECTS)
     direct::log("Art3m1sPSV " DIRECT_APP_VERSION " builtin-v4 build %s %s; retained opaque group result; original sprite shader bytes preserved; effect invalidation and offscreen fences",__DATE__,__TIME__);
 #elif defined(DIRECT_TEXT_EPOCH_CANDIDATE)
@@ -1278,6 +1282,16 @@ int main(){
         else if(launcherSettingsOpen){
             const int action=launcherSettingsMenu.input(pressed,touchEdge,touch);
             if(action<0)launcherSettingsOpen=false;
+            else if(action==direct::LauncherSettingsMenu::dmrAction){
+                auto& requested=launcherSettingsMenu.dmrRequested;
+                if(requested<0)requested=dmr_read_setting();
+                else {
+                    const int next=requested==0;
+                    launcherSettingsMenu.dmrFailed=dmr_save_setting(next)<0;
+                    if(!launcherSettingsMenu.dmrFailed)requested=next;
+                    direct::log("[dmr-setting] enabled=%d saved=%d takes_effect=restart",requested,int(!launcherSettingsMenu.dmrFailed));
+                }
+            }
             else if(action==9){launcherSettingsMenu.performanceFailed=!direct::toggle_performance_hud();}
             else if(action==10){
                 launcherSettingsMenu.rgbaMaskFailed=!direct::save_debug_settings(rgbaMaskSettingsPath,!rgbaMaskCompatibility);
@@ -1444,6 +1458,7 @@ int main(){
         else if((pressed&SCE_CTRL_TRIANGLE)||(touchEdge&&launcherIcons.footer(touch.report[0].x/2,touch.report[0].y/2,3))){launcherIcons.toggle();}
         else if((pressed&SCE_CTRL_START)||(touchEdge&&launcherIcons.footer(touch.report[0].x/2,touch.report[0].y/2,5))){
             cpu3Setting.open();launcherSettingsMenu={};launcherSettingsMenu.shaderReadable=shaderReadable;launcherSettingsMenu.cacheReadable=cacheHudReadable;launcherSettingsMenu.debugReadable=debugReadable;launcherSettingsMenu.logReadable=logReadable;launcherSettingsOpen=true;
+            launcherSettingsMenu.dmrRequested=dmr_read_setting();
         }
         else if(!games.empty()&&((pressed&SCE_CTRL_SQUARE)||(touchEdge&&launcherIcons.footer(touch.report[0].x/2,touch.report[0].y/2,2)))){
             launcherGameMenu={};launcherGameMenu.platform=direct::game_platform_index(direct::resolve_game_platform(platform_directory(games[selected])).name);launcherGameOpen=true;

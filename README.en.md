@@ -56,6 +56,10 @@ ux0:/data/art3m1s-gxm/
 - The default boot platform is **Vita**. Select a game and press **□** to choose Vita, Windows, Switch, Android, iOS, or PS4. This is saved per game and applies on its next launch. Creating `platform.txt` manually is optional.
 - Press **SELECT** in the game list, or tap **About** in the upper right, to view the developer, project GitHub address, and credits.
 
+### Optional DMR main memory expansion
+
+On a Vita with [DMR](https://github.com/GrapheneCt/DMR) enabled, press **START** in the game list and toggle **DMR memory expansion** in launcher settings. Fully quit and restart GXM to apply the change. When enabled, GXM requests 16 MiB of main memory at startup and uses the observed increase to grow its heap from 320 MiB to at most 336 MiB. If the expansion or larger heap allocation fails, GXM uses 320 MiB. The switch reads and updates `ux0:/data/art3m1s-gxm/dmr.on`, including flags created manually. When logging is enabled, the `[dmr]` line in `host.log` reports the result.
+
 ### Optional game covers (cover.png)
 
 Place the cover in the **root of that game's folder**, for example `ux0:/data/art3m1s-gxm/games/game_01/cover.png`, outside the resource archive. `icon.png` provides the small list icon; `cover.png` provides the cover-view image. You can keep both.

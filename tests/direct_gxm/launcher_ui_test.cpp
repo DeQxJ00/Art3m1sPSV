@@ -1,6 +1,7 @@
 #include "../../host-direct/src/launcher_about.hpp"
 #include "../../host-direct/src/launcher_icons.hpp"
 #include "../../host-direct/src/launcher_library.hpp"
+#include "../../host-direct/src/launcher_settings_menu.hpp"
 #include <algorithm>
 #include <cassert>
 #include <filesystem>
@@ -105,6 +106,18 @@ int main(){
     touch.report[0].x=800*2;touch.report[0].y=500*2;
     assert(about.input(0,true,touch)==1);
     touch.report[0].x=100*2;assert(!about.input(0,true,touch));
+    LauncherSettingsMenu settings;
+    assert(settings.input(SCE_CTRL_UP,false,touch)==0);
+    assert(settings.input(SCE_CTRL_CIRCLE,false,touch)==-1);
+    assert(settings.input(SCE_CTRL_UP,false,touch)==0);
+    assert(settings.input(SCE_CTRL_LEFT,false,touch)==LauncherSettingsMenu::dmrAction);
+    assert(settings.input(SCE_CTRL_RIGHT,false,touch)==LauncherSettingsMenu::dmrAction);
+    touch.report[0].x=640*2;
+    touch.report[0].y=(settings.textY(LauncherSettingsMenu::dmrAction-1)-8)*2;
+    assert(settings.input(0,true,touch)==LauncherSettingsMenu::dmrAction);
+    assert(settings.input(SCE_CTRL_DOWN,false,touch)==0);
+    assert(settings.input(SCE_CTRL_LEFT,false,touch)==0);
+    assert(settings.input(SCE_CTRL_CIRCLE,false,touch)==-1);
     const auto exe=root/"game_5.exe";
     games[5].matching_exe=exe.string();
     {std::ofstream file(exe,std::ios::binary);std::string bytes(128,'x');bytes[0]='M';bytes[1]='Z';file.write(bytes.data(),bytes.size());}

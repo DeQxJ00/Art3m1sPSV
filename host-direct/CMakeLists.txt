@@ -21,7 +21,7 @@ if(ART3_DIRECT_CORE_LIBRARY STREQUAL "${ROOT}/build/direct-opt2/baseline/libart3
     message(FATAL_ERROR "01.02 baseline core hash mismatch")
   endif()
 endif()
-add_executable(art3m1s_direct src/main.cpp src/gpu.cpp src/bridge.cpp src/recovered_emote_bridge.cpp src/menu.cpp src/cpu_cache_menu.cpp src/cache_compression_study.cpp
+add_executable(art3m1s_direct src/main.cpp src/dmr_startup.c src/gpu.cpp src/bridge.cpp src/recovered_emote_bridge.cpp src/menu.cpp src/cpu_cache_menu.cpp src/cache_compression_study.cpp
   src/game_library.cpp src/media_gxm.cpp src/script_dialog.cpp src/math_compat.c src/update_check.cpp src/update_http.cpp
   ${ROOT}/host/files.c ${ROOT}/host/audio.c ${ROOT}/host/audio_vorbis.c ${ROOT}/host/media_io.c
   ${ROOT}/host/video.c ${ROOT}/host/video_direct.c ${ROOT}/vendor/cJSON/cJSON.c)
@@ -201,7 +201,7 @@ if(DIRECT_TEXT_LAYOUT_CANDIDATE)
   target_compile_definitions(art3m1s_direct PRIVATE DIRECT_TEXT_LAYOUT_CANDIDATE=1)
 endif()
 target_compile_options(art3m1s_direct PRIVATE -ffunction-sections -fdata-sections)
-target_link_options(art3m1s_direct PRIVATE -Wl,--gc-sections -Wl,--defsym=__sce_headroom=0x10000)
+target_link_options(art3m1s_direct PRIVATE -Wl,--gc-sections -Wl,--defsym=__sce_headroom=0x10000 -Wl,--wrap=_init_vita_heap)
 target_link_libraries(art3m1s_direct PRIVATE
   ${ART3_DIRECT_CORE_LIBRARY}
   ${ROOT}/build/tremor/libvorbisidec.a

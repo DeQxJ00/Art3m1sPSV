@@ -56,6 +56,10 @@ ux0:/data/art3m1s-gxm/
 - 启动方式默认使用 **Vita**；可以在游戏选择界面选中游戏，按 **□** 打开该游戏的设置，切换 Vita／Windows／Switch／Android／iOS／PS4 入口。设置按游戏保存，下次启动生效。`platform.txt` 可选，无需手工创建才能运行。
 - 游戏选择界面按 **SELECT** 或点击右上角“关于”，可查看开发者、项目 GitHub 地址和 Credits。
 
+### 可选的 DMR 主内存扩容
+
+在已启用 [DMR](https://github.com/GrapheneCt/DMR) 的 PSV 上，从游戏列表按 **START**，在启动器设置中切换 **DMR 主内存扩容**，然后完全退出并重启 GXM。开启时，GXM 启动会申请 16 MiB 主内存，按实际增量将应用堆从 320 MiB 最多增至 336 MiB。扩容或大堆分配失败时使用 320 MiB。开关读取并更新 `ux0:/data/art3m1s-gxm/dmr.on`，之前手动创建的启用文件也会在设置里显示为开启。开启日志时，`host.log` 的 `[dmr]` 行会记录结果。
+
 ### 可选：游戏封面（cover.png）
 
 将封面放在**对应游戏目录的根目录**，例如 `ux0:/data/art3m1s-gxm/games/game_01/cover.png`，不要放进资源包。`icon.png` 用于列表中的小图标，`cover.png` 用于封面视图，两者可以同时保留。

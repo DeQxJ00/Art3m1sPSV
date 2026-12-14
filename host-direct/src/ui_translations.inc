@@ -356,6 +356,8 @@
 
 {"Debug 性能浮窗", "Debug performance overlay"},
 {"Vita3K Vulkan 遮罩兼容", "Vita3K Vulkan mask compatibility"},
+{"DMR 主内存扩容", "DMR memory expansion"},
+{"开启后在启动时申请最多 16 MiB 主内存。", "Requests up to 16 MiB of main memory at startup."},
 {"默认关闭。开启后使用 RGBA 遮罩目标，增加显存占用。", "Off by default. RGBA mask targets use more video memory."},
 {"出现白条或空头像框时开启。重启应用生效。", "Enable for white bands or blank portraits. Restart to apply."},
 {"启动脚本出错","Startup script error"},
